@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Doe - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #ffffff;
+            color: #000000;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* Hero Section - Stark */
+        .hero {
+            padding: 140px 0 100px;
+            background: #000000;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 80px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            letter-spacing: -3px;
+            text-transform: uppercase;
+        }
+
+        .hero .title {
+            font-size: 24px;
+            margin-bottom: 40px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .contact {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 2px solid #ffffff;
+            padding-bottom: 2px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .social-links a {
+            padding: 16px 40px;
+            background: #ffffff;
+            color: #000000;
+            text-decoration: none;
+            font-weight: 800;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 14px;
+        }
+
+        .social-links a:hover {
+            background: #000000;
+            color: #ffffff;
+            outline: 2px solid #ffffff;
+        }
+
+        section {
+            padding: 100px 0;
+            border-bottom: 4px solid #000000;
+        }
+
+        section:nth-child(even) {
+            background: #000000;
+            color: #ffffff;
+        }
+
+        section h2 {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .about p {
+            font-size: 22px;
+            line-height: 1.7;
+            max-width: 800px;
+            font-weight: 400;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 2px;
+            background: #000000;
+        }
+
+        .skill-tag {
+            padding: 20px;
+            background: #ffffff;
+            color: #000000;
+            font-weight: 800;
+            text-align: center;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+        }
+
+        .skill-tag:hover {
+            background: #000000;
+            color: #ffffff;
+        }
+
+        section:nth-child(even) .skill-tag {
+            background: #000000;
+            color: #ffffff;
+        }
+
+        section:nth-child(even) .skill-tag:hover {
+            background: #ffffff;
+            color: #000000;
+        }
+
+        .experience-item {
+            margin-bottom: 60px;
+            padding: 30px;
+            border: 3px solid #000000;
+        }
+
+        section:nth-child(even) .experience-item {
+            border-color: #ffffff;
+        }
+
+        .experience-item h3 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .company {
+            margin-bottom: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4px;
+            background: #000000;
+        }
+
+        .project-card {
+            padding: 40px;
+            background: #ffffff;
+            color: #000000;
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            background: #000000;
+            color: #ffffff;
+        }
+
+        section:nth-child(even) .project-card {
+            background: #000000;
+            color: #ffffff;
+        }
+
+        section:nth-child(even) .project-card:hover {
+            background: #ffffff;
+            color: #000000;
+        }
+
+        .project-card h3 {
+            font-size: 24px;
+            margin-bottom: 16px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .tech-tags span {
+            padding: 6px 12px;
+            border: 2px solid currentColor;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .education-item {
+            margin-bottom: 40px;
+            padding: 24px;
+            border: 2px solid #000000;
+        }
+
+        section:nth-child(even) .education-item {
+            border-color: #ffffff;
+        }
+
+        .education-item h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        footer {
+            padding: 60px 0;
+            text-align: center;
+            background: #000000;
+            color: #ffffff;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 48px;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="portfolio">
+        <header class="hero">
+            <div class="container">
+                <h1>John Doe</h1>
+                <p class="title">Full Stack Developer</p>
+                <div class="contact">
+                    <a href="mailto:john.doe@example.com">john.doe@example.com</a>
+                    <span>+1 234 567 8900</span>
+                </div>
+                <div class="social-links">
+                    <a href="https://linkedin.com/in/johndoe" target="_blank">LinkedIn</a>
+                    <a href="https://github.com/johndoe" target="_blank">GitHub</a>
+                </div>
+            </div>
+        </header>
+
+        <section class="about">
+            <div class="container">
+                <h2>About</h2>
+                <p>Experienced full-stack developer with 5+ years of expertise in building scalable web applications.</p>
+            </div>
+        </section>
+
+        <section class="skills">
+            <div class="container">
+                <h2>Skills</h2>
+                <div class="skills-grid">
+                    <span class="skill-tag">React</span>
+                    <span class="skill-tag">TypeScript</span>
+                    <span class="skill-tag">Node.js</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">AWS</span>
+                    <span class="skill-tag">Docker</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="experience">
+            <div class="container">
+                <h2>Experience</h2>
+                
+                <div class="experience-item">
+                    <h3>Senior Full Stack Developer</h3>
+                    <p class="company">Tech Innovations Inc • 2021 - Present</p>
+                    <p>Leading development of microservices architecture.</p>
+                    
+                    <ul class="achievements">
+                        <li>Reduced API response time by 40%</li>
+                    </ul>
+                    
+                </div>
+    
+            </div>
+        </section>
+
+        <section class="projects">
+            <div class="container">
+                <h2>Projects</h2>
+                <div class="projects-grid">
+                    
+                    <div class="project-card">
+                        <h3>E-Commerce Platform</h3>
+                        <p>Built a full-stack e-commerce platform.</p>
+                        
+                        <div class="tech-tags">
+                            <span>React</span><span>Node.js</span><span>PostgreSQL</span>
+                        </div>
+                        
+                        
+                    </div>
+    
+                </div>
+            </div>
+        </section>
+
+        <section class="education">
+            <div class="container">
+                <h2>Education</h2>
+                
+                <div class="education-item">
+                    <h3>Bachelor of Science in Computer Science</h3>
+                    <p>Stanford University • 2015 - 2019</p>
+                    <p>GPA: 3.8</p>
+                </div>
+    
+            </div>
+        </section>
+
+        <footer>
+            <div class="container">
+                <p>© 2024 John Doe. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
